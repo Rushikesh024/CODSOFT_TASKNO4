@@ -1,0 +1,12 @@
+// Source code is decompiled from a .class file using FernFlower decompiler (from Intellij IDEA).
+class Question {
+   String questionText;
+   String[] options;
+   int correctOptionIndex;
+
+   public Question(String var1, String[] var2, int var3) {
+      this.questionText = var1;
+      this.options = var2;
+      this.correctOptionIndex = var3;
+   }
+}
