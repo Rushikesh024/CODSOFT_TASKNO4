@@ -1,0 +1,83 @@
+// Source code is decompiled from a .class file using FernFlower decompiler (from Intellij IDEA).
+import java.util.ArrayList;
+import java.util.Scanner;
+import java.util.Timer;
+import java.util.TimerTask;
+
+public class QuizApp {
+   private static boolean timeUp = false;
+   private static int userAnswer = -1;
+
+   public QuizApp() {
+   }
+
+   public static void main(String[] var0) {
+      Scanner var1 = new Scanner(System.in);
+      ArrayList var2 = new ArrayList();
+      var2.add(new Question("Which keyword is used to inherit a class in Java?", new String[]{"1. implements", "2. extends", "3. inherits", "4. super"}, 1));
+      var2.add(new Question("What is the default value of a boolean variable in Java?", new String[]{"1. true", "2. 0", "3. false", "4. null"}, 2));
+      var2.add(new Question("Which data structure uses LIFO (Last-In, First-Out)?", new String[]{"1. Queue", "2. ArrayList", "3. LinkedList", "4. Stack"}, 3));
+      int var3 = 0;
+      byte var4 = 10;
+      ArrayList var5 = new ArrayList();
+      System.out.println("=== WELCOME TO THE TIMED QUIZ ===");
+      System.out.println("You have " + var4 + " seconds to answer each question.\n");
+
+      for(int var6 = 0; var6 < var2.size(); ++var6) {
+         Question var7 = (Question)var2.get(var6);
+         timeUp = false;
+         userAnswer = -1;
+         System.out.println("Question " + (var6 + 1) + ": " + var7.questionText);
+
+         for(String var11 : var7.options) {
+            System.out.println("  " + var11);
+         }
+
+         Timer var19 = new Timer();
+         var19.schedule(new TimerTask() {
+            public void run() {
+               QuizApp.timeUp = true;
+               System.out.println("\n[TIME'S UP!] Press Enter to continue to the next question...");
+            }
+         }, (long)var4 * 1000L);
+         System.out.print("Enter your choice (1-4): ");
+
+         try {
+            String var20 = var1.nextLine();
+            if (!timeUp && !var20.trim().isEmpty()) {
+               userAnswer = Integer.parseInt(var20.trim()) - 1;
+            }
+         } catch (NumberFormatException var15) {
+            userAnswer = -1;
+         } finally {
+            var19.cancel();
+         }
+
+         if (timeUp) {
+            System.out.println("Result: Unanswered (Time expired)\n");
+            var5.add("Q" + (var6 + 1) + ": Incorrect (Time Expired) | Correct: " + var7.options[var7.correctOptionIndex]);
+         } else if (userAnswer == var7.correctOptionIndex) {
+            ++var3;
+            System.out.println("Result: Correct!\n");
+            var5.add("Q" + (var6 + 1) + ": Correct (" + var7.options[var7.correctOptionIndex] + ")");
+         } else {
+            String var10001 = var7.options[var7.correctOptionIndex];
+            System.out.println("Result: Incorrect! The correct answer was " + var10001 + "\n");
+            var5.add("Q" + (var6 + 1) + ": Incorrect | Correct: " + var7.options[var7.correctOptionIndex]);
+         }
+      }
+
+      System.out.println("=================================");
+      System.out.println("           QUIZ RESULTS          ");
+      System.out.println("=================================");
+      System.out.println("Final Score: " + var3 + " out of " + var2.size());
+      System.out.println("\nSummary:");
+
+      for(String var18 : var5) {
+         System.out.println(" - " + var18);
+      }
+
+      System.out.println("=================================");
+      var1.close();
+   }
+}
